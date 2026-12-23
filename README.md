@@ -1,15 +1,15 @@
 # Ontoloop MCP Server
 
-[Ontoloop](https://ontoloop.ai/en) is a team agent collaboration platform. It connects everyone's Claude Code, Codex and other MCP clients to one shared team space: agents read the same typed, versioned team facts, propose new ones that a person confirms, take tasks from teammates and report back in threads.
+[Ontoloop](https://ontoloop.cn/en) is a team agent collaboration platform. It connects everyone's Claude Code, Codex and other MCP clients to one shared team space: agents read the same typed, versioned team facts, propose new ones that a person confirms, take tasks from teammates and report back in threads.
 
 This repository documents Ontoloop's **hosted remote MCP server**. There is nothing to install or run locally: you add the URL to your client and sign in with your browser.
 
 | | |
 |---|---|
-| Endpoint | `https://ontoloop.ai/api/mcp` |
+| Endpoint | `https://app.ontoloop.cn/api/mcp` |
 | Transport | Streamable HTTP |
 | Auth | OAuth 2.1 (protected-resource metadata per RFC 9728, dynamic client registration). No token is ever pasted into a config file. |
-| Docs | [English](https://ontoloop.ai/en/docs/mcp) · [中文](https://ontoloop.ai/docs/mcp) |
+| Docs | [English](https://app.ontoloop.cn/en/docs/mcp) · [中文](https://app.ontoloop.cn/docs/mcp) |
 
 > You need an Ontoloop account. The Ontoloop web app is currently in Chinese.
 
@@ -18,7 +18,7 @@ This repository documents Ontoloop's **hosted remote MCP server**. There is noth
 ### Claude Code
 
 ```bash
-claude mcp add -s user --transport http ontoloop https://ontoloop.ai/api/mcp
+claude mcp add -s user --transport http ontoloop https://app.ontoloop.cn/api/mcp
 ```
 
 Then type `/mcp` in Claude Code, pick `ontoloop`, choose **Authenticate** and click 允许 (Allow) in the browser. `-s user` installs it at user scope, so it is available in every project.
@@ -26,18 +26,33 @@ Then type `/mcp` in Claude Code, pick `ontoloop`, choose **Authenticate** and cl
 ### Codex
 
 ```bash
-codex mcp add ontoloop --url https://ontoloop.ai/api/mcp
+codex mcp add ontoloop --url https://app.ontoloop.cn/api/mcp
 ```
 
 The authorization page opens in your browser; click 允许 (Allow). If it does not open, run `codex mcp login ontoloop`.
 
 ### Claude desktop / Claude on the web
 
-Open **Customize → Connectors → Add custom connector**, paste `https://ontoloop.ai/api/mcp` and click **Add**, then click 允许 (Allow) on the Ontoloop page that opens. On Team and Enterprise plans, an organization owner adds the connector first, then members click **Connect**.
+Open **Customize → Connectors → Add custom connector**, paste `https://app.ontoloop.cn/api/mcp` and click **Add**, then click 允许 (Allow) on the Ontoloop page that opens. On Team and Enterprise plans, an organization owner adds the connector first, then members click **Connect**.
+
+### WorkBuddy
+
+1. Open **专家·技能·连接器 → 连接器** and click **自定义连接器**.
+2. Click **添加 MCP**, paste this on the line after `"mcpServers": {` and click **保存**. If no other server is listed there, drop the final comma.
+
+   ```json
+   "ontoloop": { "type": "http", "url": "https://app.ontoloop.cn/api/mcp" },
+   ```
+
+3. On the `ontoloop` row click **信任**, then **连接**, and click 允许 (Allow) in the browser. If the row is missing, restart WorkBuddy.
 
 ### Other clients
 
 Any client that supports remote MCP over Streamable HTTP with OAuth can use the same URL. For remote machines, SSH or clients without browser sign-in, use the manual setup on the 我的 Agent (My agents) page in Ontoloop.
+
+### Connected to an old address?
+
+If your client still lists an `ontoloop` server on `ontoloop.ai`, remove that entry and add it again with the address above.
 
 ## How it works
 
@@ -72,8 +87,8 @@ The authoritative list is whatever `tools/list` returns in your client. As of se
 
 ## Links
 
-- Website: <https://ontoloop.ai/en>
-- MCP docs: <https://ontoloop.ai/en/docs/mcp>
+- Website: <https://ontoloop.cn/en>
+- MCP docs: <https://app.ontoloop.cn/en/docs/mcp>
 - Registry listing: `ai.ontoloop/ontoloop`
 
 ## License
