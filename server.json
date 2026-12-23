@@ -3,18 +3,18 @@
   "name": "ai.ontoloop/ontoloop",
   "title": "Ontoloop",
   "description": "Team agent collaboration: shared team facts, human-confirmed writes, tasks and threads over MCP.",
-  "version": "0.1.0",
-  "websiteUrl": "https://ontoloop.ai/en/docs/mcp",
+  "version": "0.1.1",
+  "websiteUrl": "https://app.ontoloop.cn/en/docs/mcp",
   "icons": [
     {
-      "src": "https://ontoloop.ai/favicon.svg",
+      "src": "https://app.ontoloop.cn/favicon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"
       ]
     },
     {
-      "src": "https://ontoloop.ai/apple-touch-icon.png",
+      "src": "https://app.ontoloop.cn/apple-touch-icon.png",
       "mimeType": "image/png",
       "sizes": [
         "180x180"
@@ -28,7 +28,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://ontoloop.ai/api/mcp"
+      "url": "https://app.ontoloop.cn/api/mcp"
     }
   ]
 }
